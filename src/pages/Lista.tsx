@@ -9,6 +9,7 @@ import AppShell from '../components/layout/AppShell'
 import { useAppRole } from '../contexts/RoleContext'
 import { logError } from '../utils/telemetry'
 import { isMobileDevice } from '../utils/platform'
+import { BASES, mesmaBase } from '../data/bases'
 
 export default function Lista() {
   const navigate = useNavigate()
@@ -198,11 +199,9 @@ export default function Lista() {
   const finalizados = formularios.filter(f => f.status === 'finalizado').length
   const rascunhos   = formularios.filter(f => f.status === 'rascunho').length
 
-  const BASES = ['Bacabal', 'Santa Inês', 'Itapecuru Mirim', 'Pedreiras', 'Presidente Dutra', 'Barra do Corda']
-
   const termo = busca.toLowerCase().trim()
   const formulariosFiltrados = formularios
-    .filter(f => !baseAtiva || f.base === baseAtiva)
+    .filter(f => !baseAtiva || mesmaBase(f.base, baseAtiva))
     .filter(f => !termo || (
       f.incidente.toLowerCase().includes(termo) ||
       f.equipe.toLowerCase().includes(termo) ||

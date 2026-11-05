@@ -10,6 +10,7 @@ import SectionCard from '../components/ui/SectionCard'
 import EquipeMultiSelect, { parseEquipes } from '../components/ui/EquipeMultiSelect'
 import { useAppRole } from '../contexts/RoleContext'
 import { equipesDaBase } from '../data/equipes'
+import { BASES } from '../data/bases'
 
 export default function Solicitacoes() {
   const navigate = useNavigate()
@@ -299,7 +300,7 @@ export default function Solicitacoes() {
               BASE <span className="text-red-500">*</span>
             </span>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
-              {['Bacabal', 'Santa Inês', 'Itapecuru Mirim', 'Pedreiras', 'Presidente Dutra', 'Barra do Corda'].map((base) => {
+              {BASES.map((base) => {
                 const selected = dados.base === base
                 return (
                   <button

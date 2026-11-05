@@ -5,8 +5,8 @@ import { useNavigate } from 'react-router-dom'
 import AppShell from '../components/layout/AppShell'
 import { listarFormularios } from '../store/db'
 import type { FormularioEME } from '../types/eme'
+import { BASES, normalizarBase } from '../data/bases'
 
-const BASES = ['Bacabal', 'Santa Inês', 'Itapecuru Mirim', 'Pedreiras', 'Presidente Dutra', 'Barra do Corda']
 const COLORS = ['#C0014A', '#7B0029', '#E74C3C', '#27AE60', '#2980B9', '#F39C12']
 
 interface ChartData {
@@ -32,8 +32,9 @@ export default function Analytics() {
         })
 
         formularios.forEach((form: FormularioEME) => {
-          if (form.base && contagem.hasOwnProperty(form.base)) {
-            contagem[form.base]++
+          const base = normalizarBase(form.base)
+          if (base && contagem.hasOwnProperty(base)) {
+            contagem[base]++
           }
         })
 

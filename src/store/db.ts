@@ -2,6 +2,7 @@ import { openDB, type DBSchema, type IDBPDatabase } from 'idb'
 import type { FormularioEME } from '../types/eme'
 import type { AcionamentoData } from '../types/acionamento'
 import { criarFormularioVazio, type EvidenciaItem } from '../types/eme'
+import { normalizarBase } from '../data/bases'
 import { emptyAcionamento } from '../types/acionamento'
 import { logError } from '../utils/telemetry'
 import { syncFormulario, excluirFormularioSupabase, listarFormulariosSupabase, buscarFormularioSupabase } from '../lib/supabase'
@@ -175,6 +176,7 @@ function sanitizeFormulario(raw: unknown): FormularioEME {
   return {
     ...base,
     ...source,
+    base: normalizarBase(typeof source.base === 'string' ? source.base : ''),
     id: typeof source.id === 'string' && source.id ? source.id : base.id,
     criadoEm: typeof source.criadoEm === 'string' && source.criadoEm ? source.criadoEm : base.criadoEm,
     atualizadoEm: typeof source.atualizadoEm === 'string' && source.atualizadoEm ? source.atualizadoEm : base.atualizadoEm,
@@ -207,7 +209,7 @@ function sanitizeAcionamentoRecord(raw: unknown, nameFallback: string): Acioname
 
 export async function salvarFormulario(form: FormularioEME): Promise<void> {
   const db = await getDB()
-  const atualizado = { ...form, atualizadoEm: new Date().toISOString(), syncPendente: true }
+  const atualizado = { ...form, base: normalizarBase(form.base), atualizadoEm: new Date().toISOString(), syncPendente: true }
   try {
     await db.put('formularios', atualizado)
   } catch (error) {
