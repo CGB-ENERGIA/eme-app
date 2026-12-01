@@ -19,7 +19,8 @@ const AuthContext = createContext<AuthContextValue | null>(null)
 
 function readRole(session: Session | null): PortalRole | null {
   if (!session) return null
-  const role = session.user.app_metadata?.portal_role
+  // O projeto Supabase é compartilhado com o Clientes: lê só o papel do EME
+  const role = session.user.app_metadata?.portal_roles?.['eme-app']
   return role === 'viewer' || role === 'admin' ? role : 'editor'
 }
 

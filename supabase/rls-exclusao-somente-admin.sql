@@ -22,6 +22,7 @@ CREATE POLICY "eme_insert" ON public.formularios
 CREATE POLICY "eme_update" ON public.formularios
   FOR UPDATE TO anon, authenticated USING (true) WITH CHECK (true);
 
+-- Projeto compartilhado com o Clientes: checa o papel específico do EME
 CREATE POLICY "eme_delete_admin" ON public.formularios
   FOR DELETE TO authenticated
-  USING ((auth.jwt() -> 'app_metadata' ->> 'portal_role') = 'admin');
+  USING ((auth.jwt() -> 'app_metadata' -> 'portal_roles' ->> 'eme-app') = 'admin');
