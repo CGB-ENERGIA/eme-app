@@ -2,6 +2,7 @@ import { useState, useRef, useEffect, useCallback } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
 import { ArrowLeft, Loader2, Sun, Moon, Save, CheckCircle, Trash2, Plus, FileDown, RefreshCw, AlertTriangle } from 'lucide-react'
 import { useTheme } from '../contexts/ThemeContext'
+import { useAuth } from '../contexts/AuthContext'
 import AppShell from '../components/layout/AppShell'
 import {
   salvarAcionamento, buscarAcionamento, listarAcionamentos, excluirAcionamento,
@@ -60,6 +61,7 @@ export default function Acionamento() {
   const navigate = useNavigate()
   const location = useLocation()
   const { theme, toggle } = useTheme()
+  const { isAdmin } = useAuth()
 
   const [pdfName, setPdfName]     = useState('')
   const [data, setData]           = useState<AcionamentoData>(emptyAcionamento)
@@ -324,6 +326,7 @@ export default function Acionamento() {
                         >
                           Abrir
                         </button>
+                        {isAdmin && (
                         <button
                           onClick={async () => {
                             await excluirAcionamento(name)
@@ -333,6 +336,7 @@ export default function Acionamento() {
                         >
                           <Trash2 size={14} />
                         </button>
+                        )}
                       </div>
                     </div>
                   ))}

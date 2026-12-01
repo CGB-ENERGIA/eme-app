@@ -4,6 +4,9 @@ import Formulario from './pages/Formulario'
 import Acionamento from './pages/Acionamento'
 import Solicitacoes from './pages/Solicitacoes'
 import Analytics from './pages/Analytics'
+import Login from './pages/Login'
+import { AuthProvider } from './contexts/AuthContext'
+import RequireAuth from './components/routing/RequireAuth'
 import { ThemeProvider } from './contexts/ThemeContext'
 import { SidebarProvider } from './contexts/SidebarContext'
 import { RoleProvider } from './contexts/RoleContext'
@@ -17,6 +20,7 @@ export default function App() {
     <ThemeProvider>
       <SidebarProvider>
       <RoleProvider>
+      <AuthProvider>
       <BrowserRouter>
         <AutoSync />
         <Routes>
@@ -27,7 +31,9 @@ export default function App() {
           <Route path="/lista" element={<Lista />} />
 
           {/* Analytics dashboard */}
-          <Route path="/analytics" element={<Analytics />} />
+          <Route path="/analytics" element={<RequireAuth><Analytics /></RequireAuth>} />
+
+          <Route path="/login" element={<Login />} />
 
           {/* Só quem solicita — equipe de campo (link) não acessa */}
           <Route path="/solicitacoes" element={<SolicitanteOnly><Solicitacoes /></SolicitanteOnly>} />
@@ -37,6 +43,7 @@ export default function App() {
         </Routes>
         <InstallPrompt />
       </BrowserRouter>
+      </AuthProvider>
       </RoleProvider>
       </SidebarProvider>
     </ThemeProvider>

@@ -7,6 +7,7 @@ import { criarFormularioVazio } from '../types/eme'
 import { salvarFormulario } from '../store/db'
 import AppShell from '../components/layout/AppShell'
 import { useAppRole } from '../contexts/RoleContext'
+import { useAuth } from '../contexts/AuthContext'
 import { logError } from '../utils/telemetry'
 import { isMobileDevice } from '../utils/platform'
 import { BASES, mesmaBase } from '../data/bases'
@@ -14,6 +15,7 @@ import { BASES, mesmaBase } from '../data/bases'
 export default function Lista() {
   const navigate = useNavigate()
   const { isSolicitante } = useAppRole()
+  const { isAdmin } = useAuth()
   const [formularios, setFormularios] = useState<FormularioEME[]>([])
   const [carregando, setCarregando] = useState(true)
   const [excluindo, setExcluindo] = useState<string | null>(null)
@@ -138,6 +140,7 @@ export default function Lista() {
   }
 
   const excluir = async (id: string) => {
+    if (!isAdmin) return
     await excluirFormulario(id)
     setExcluindo(null)
     setFormularios((prev) => prev.filter((f) => f.id !== id))
@@ -606,6 +609,7 @@ export default function Lista() {
                             Enviar
                           </button>
 
+                          {isAdmin && (
                           <button
                             onClick={() => setExcluindo(f.id)}
                             className="flex items-center justify-center w-10 rounded-xl transition-all"
@@ -615,6 +619,7 @@ export default function Lista() {
                           >
                             <Trash2 size={13} />
                           </button>
+                          )}
                         </div>
                       </div>
                     </div>
@@ -757,6 +762,7 @@ export default function Lista() {
                             Enviar
                           </button>
 
+                          {isAdmin && (
                           <button
                             onClick={() => setExcluindo(f.id)}
                             className="flex items-center justify-center w-10 rounded-xl transition-all"
@@ -766,6 +772,7 @@ export default function Lista() {
                           >
                             <Trash2 size={13} />
                           </button>
+                          )}
                         </div>
                       </div>
                     </div>

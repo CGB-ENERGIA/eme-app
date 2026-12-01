@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
-import { NavLink } from 'react-router-dom'
-import { FileText, Zap, Sun, Moon, ClipboardList, WifiOff, Wifi, RefreshCw, CloudUpload } from 'lucide-react'
+import { NavLink, useNavigate } from 'react-router-dom'
+import { FileText, Zap, Sun, Moon, ClipboardList, WifiOff, Wifi, RefreshCw, CloudUpload, LogIn, LogOut } from 'lucide-react'
 import { useTheme } from '../../contexts/ThemeContext'
 import { useAppRole } from '../../contexts/RoleContext'
+import { useAuth } from '../../contexts/AuthContext'
 import { EME_SYNC_EVENT, type EmeSyncDetail } from '../../lib/autoSync'
 import { EME_PENDING_EVENT, contarFormulariosPendentes, sincronizarTudo } from '../../store/db'
 
@@ -129,6 +130,8 @@ export default function AppShell({ page, children }: Props) {
   const { pendentes, sincronizando, sincronizarAgora } = usePendingSync()
   const { theme, toggle } = useTheme()
   const { isCampo } = useAppRole()
+  const { session, logout } = useAuth()
+  const navigate = useNavigate()
   const showBanner = !online || justReconnected || syncBanner !== 'idle'
   const showHeader = page !== 'formulario'
   // Na página de formulário o cabeçalho próprio já é sticky top-0 — evita sobrepor
@@ -229,6 +232,16 @@ export default function AppShell({ page, children }: Props) {
           aria-label={theme === 'dark' ? 'Modo claro' : 'Modo escuro'}
         >
           {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
+        </button>
+
+        <button
+          onClick={() => (session ? void logout() : navigate('/login'))}
+          className="flex-shrink-0 p-2 rounded-lg transition-all"
+          style={{ color: 'rgba(255,255,255,0.4)', background: 'rgba(255,255,255,0.04)' }}
+          title={session ? 'Sair' : 'Entrar'}
+          aria-label={session ? 'Sair' : 'Entrar'}
+        >
+          {session ? <LogOut size={16} /> : <LogIn size={16} />}
         </button>
       </header>}
 
